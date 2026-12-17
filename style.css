@@ -1,165 +1,375 @@
-*{box-sizing:border-box} :root{--bg:#f2f5fa;--card:#fff;--line:#e5eaf1;--text:#1d2939;--muted:#8491a3;--navy:#203c60;--green:#df5362;--blue:#3479d8}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:13px}.app{max-width:1120px;margin:auto;min-height:100vh}header{height:62px;padding:0 20px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}.brand{display:flex;gap:8px;align-items:center}.brand-mark{display:block;width:4px;height:19px;background:#4ac18a;border-radius:4px;flex:none}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:1.2px;margin-top:3px}.refresh{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:#44546a;font-weight:700}main{padding:18px}.intro{display:flex;justify-content:space-between;align-items:end;margin:4px 0 17px}.eyebrow{font-size:9px;color:#6386ad;letter-spacing:1.4px;font-weight:800}.intro h1{font-size:23px;margin:5px 0}.intro p{margin:0;color:var(--muted);font-size:11px}.updated{font-size:10px;color:var(--muted);display:flex;gap:6px;align-items:center}.live-dot{width:7px;height:7px;background:#20b67a;border-radius:50%}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 5px;color:#657286;font-weight:700;font-size:12px}.tabs button small{display:inline-block;margin-left:3px;color:#98a4b4;font-size:9px}.tabs button.active{background:var(--navy);border-color:var(--navy);color:white}.tabs button.active small{color:#d4e2f5}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}.summary-card,.sector-card,.list-card,.method{background:var(--card);border:1px solid var(--line);border-radius:12px}.summary-card{padding:11px 13px}.summary-card span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.summary-card b{font-size:15px}.up{color:var(--green)!important}.down{color:var(--blue)!important}.sector-card{padding:14px;margin-bottom:10px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-head h2{font-size:14px;margin:0}.section-head p{font-size:10px;color:var(--muted);margin:4px 0 0}.section-head>span{font-size:10px;color:var(--muted)}.sector-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;margin-top:13px}.sector-row{display:grid;grid-template-columns:112px 1fr 20px;align-items:center;gap:8px;font-size:10px}.sector-row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sector-row>b{text-align:right}.bar{height:6px;border-radius:5px;background:#edf1f6;overflow:hidden}.bar i{display:block;height:100%;background:#7194bf;border-radius:5px}.list-card{overflow:hidden}.list-card>.section-head{padding:14px;border-bottom:1px solid var(--line)}.filters{display:flex;gap:4px}.filters button{border:1px solid var(--line);background:white;border-radius:7px;padding:6px 9px;font-size:10px;color:#738096}.filters button.selected{background:#eaf1fa;color:#234d7d;border-color:#cbd9eb;font-weight:700}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:690px}thead{background:#f8fafd}th{text-align:right;padding:10px 12px;font-size:10px;color:#778498;font-weight:700;white-space:nowrap}th:nth-child(1),td:nth-child(1){text-align:center;width:48px}th:nth-child(2),td:nth-child(2){text-align:left}th:last-child,td:last-child{text-align:left}td{padding:10px 12px;border-top:1px solid #eef1f5;text-align:right;font-size:11px;white-space:nowrap}.rank{color:#8995a5;font-weight:700}.stock b,.sector b{display:block;font-size:11px}.stock small,.sector small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.num{font-variant-numeric:tabular-nums}.rate{font-weight:700}.metric{font-weight:700;color:#31445e}.notice{padding:10px 13px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.5}.empty,.error{text-align:center!important;padding:25px;color:var(--muted)}.error{color:#c44}.method{margin-top:10px;padding:12px 14px}.method b{font-size:10px}.method p{font-size:10px;color:var(--muted);line-height:1.6;margin:5px 0 0}footer{text-align:center;padding:18px;color:#9aa5b4;font-size:9px}footer a{color:#6d87a6;text-decoration:none}@media(max-width:650px){header{height:55px;padding:0 12px}.brand b{font-size:14px}.refresh{font-size:10px;padding:7px 9px}main{padding:11px}.intro h1{font-size:19px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs button{padding:11px 3px;font-size:11px}.summary-grid{gap:6px}.summary-card{padding:9px}.summary-card b{font-size:12px}.sector-card{padding:11px}.sector-list{grid-template-columns:1fr;gap:8px}.sector-row{grid-template-columns:105px 1fr 18px}.list-card>.section-head{align-items:flex-start;flex-direction:column}.filters{width:100%}.filters button{flex:1}.table-wrap{overflow-x:auto}table{min-width:620px}td,th{padding:9px 8px}.updated{font-size:9px}.method{padding:10px}}
+*{box-sizing:border-box} :root{--bg:#f3f5f9;--card:#fff;--line:#e6eaf1;--text:#202938;--muted:#929dad;--accent:#263e60}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:12px}.app{max-width:850px;margin:auto;min-height:100vh}header{height:61px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;gap:8px;align-items:center}.brand i{width:4px;height:19px;background:#4ac18a;border-radius:4px}.brand b{font-size:16px}.brand small{display:block;font-size:8px;color:#9aa3af;letter-spacing:.7px;margin-top:2px}.tools{display:flex;gap:6px}.tools button{border:1px solid #edf0f4;background:#f8f9fb;border-radius:10px;width:32px;height:32px;color:#667386}main{padding:10px}.search-card,.card,.metric{background:var(--card);border:1px solid var(--line);border-radius:13px;min-width:0;box-shadow:0 2px 10px #26364f08}.search-card{padding:15px;margin-bottom:9px}.search-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.eyebrow{font-size:8px;font-weight:800;letter-spacing:1.3px;color:#6a8baf}.search-heading h2{font-size:17px;margin:4px 0}.search-heading p,.status{font-size:10px;color:var(--muted);margin:0}.search-symbol{font-size:30px;color:#5276a3}.searchbox{display:flex;gap:8px;align-items:center;padding:5px 5px 5px 12px;background:#fff;border:1px solid #dfe6ef;border-radius:12px}.searchbox input{min-width:0;flex:1;border:0;outline:0;font-size:13px;padding:9px 0}.search-btn{border:0;background:var(--accent);color:white;border-radius:9px;padding:10px 12px;white-space:nowrap}.clear{border:0;border-radius:50%}.quickline{display:flex;gap:8px;margin-top:10px;align-items:flex-start}.quickline>span{color:var(--muted);white-space:nowrap;padding-top:5px}.quick{display:flex;gap:5px;flex-wrap:wrap}.quick button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:5px 8px;color:var(--text);font-size:10px}.results{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.result{width:100%;padding:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:white;display:flex;gap:8px;justify-content:space-between}.result small{margin-left:auto;color:var(--muted)}.quote{padding:12px;margin-bottom:7px}.name{display:flex;justify-content:space-between;align-items:center;font-weight:700}.name small{display:block;color:var(--muted);font-size:9px;font-weight:400}.name button{border:0;background:none;font-size:22px;color:#d8b153}.price{text-align:right;font-size:21px;font-weight:800;margin-top:-10px}.price span{font-size:10px;font-weight:500;color:#4f77bf}.grid{display:grid;gap:5px;margin-bottom:7px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:8px;overflow:hidden}.metric label,.eps>label{display:block;font-size:9px;line-height:1.4;color:var(--muted);margin-bottom:4px}.metric b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.flows .metric{padding:7px 5px}.flows label{min-height:25px}.flows label small{display:block;font-size:8px}.flows .metric b{white-space:normal;overflow:visible;text-overflow:clip;font-size:9px}.flows .flow-period{display:block;font-size:11px;line-height:1.65;white-space:nowrap}.flows .flow-period span{font-size:inherit}.flows .flow-period .flow-count{font-size:12px!important;font-weight:600}.flows .flow-period .flow-suffix{font-size:8px!important;color:#111!important;font-weight:500;letter-spacing:-.1px}.flows .flow-period .flow-shares{font-size:9px;letter-spacing:-.9px}.flows .metric b{font-size:11px}.flows em{display:block;font-size:9px;font-style:normal;margin-top:3px;color:#df5967}.flows em.sell-streak{color:#3979d8;margin-top:2px}.eps{padding:9px 10px;margin-bottom:7px}.epsrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;text-align:center}.epsrow div{font-size:8px;color:var(--muted);overflow-wrap:anywhere}.epsrow b{display:block;font-size:10px;color:var(--text);margin-top:3px}.chartcard{padding:12px 10px 9px;overflow:hidden}.charttitle{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.charttitle b{font-size:13px}.charttitle span{font-size:9px;color:var(--muted);text-align:right}.cons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border:1px solid #edf0f4;border-radius:8px;padding:8px;font-size:8px;color:var(--muted);margin-bottom:7px}.cons b{color:var(--text)}.chart-scroll{width:100%;overflow-x:hidden;overflow-y:hidden;max-width:100%}.chart{height:345px;width:100%;display:block;position:relative;overflow:hidden;min-width:0}.profit-svg{display:block;width:100%;min-width:0;height:340px;overflow:hidden;color:var(--text)}.chart.chart-compact-positive{height:297px}.chart.chart-compact-positive .profit-svg{height:292px}.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--muted);font-size:10px}.labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-top:5px;width:100%;min-width:0}.labels span{text-align:center;min-width:0;overflow-wrap:anywhere;white-space:normal;font-size:clamp(8px,2.2vw,10px);line-height:1.2;font-weight:600;padding:0 1px}.hint,.disclaimer,footer{text-align:center;color:var(--muted);font-size:8px;padding:5px 3px}.dark{--bg:#151a22;--card:#202733;--line:#303a49;--text:#edf1f6;--muted:#9aa6b8;--accent:#38577f}.dark header{background:#1c232e}.dark .searchbox,.dark .quick button,.dark .results,.dark .result{background:#202733;color:var(--text);border-color:#303a49}.dark .cons{border-color:var(--line)}@media(max-width:420px){main{padding:7px}.metric{padding:7px 4px}.metric b{font-size:10px}.price{font-size:19px}.charttitle{align-items:flex-start;flex-direction:column}.charttitle span{text-align:left}.cons{font-size:8px}.flows label{font-size:8px}}
 
-.anchors{display:flex;gap:8px;overflow-x:auto;margin:10px 0}.anchors a{white-space:nowrap;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #dbe3ef;color:#334;font-size:13px;text-decoration:none}
-.stat6{grid-template-columns:repeat(3,1fr)}.trend{list-style:none;margin:0;padding:0;display:grid;gap:8px}.trend li{padding:10px 12px;background:#f6f8fc;border-radius:10px;font-size:14px;line-height:1.5}
-.sec-t{width:100%;border-collapse:collapse;font-size:13px}.sec-t th,.sec-t td{padding:7px 6px;text-align:left;border-bottom:1px solid #eef1f6}.sec-t .bar{min-width:60px}
-td.ed{cursor:pointer}#etfToggle{margin-left:6px}@media(max-width:560px){.stat6{grid-template-columns:repeat(2,1fr)}}
+/* 빠른 검색: 시장별/거래지표별 상위 10개 */
+.quick-rankings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick-group-full{grid-column:1 / -1}
+.quick-group{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--card)}
+.quick-group h3{font-size:10px;line-height:1.4;margin:0 0 7px;color:var(--text)}
+.quick-group .quick{display:flex;flex-wrap:wrap;gap:4px}
+.quick-group .quick button{font-size:9px;padding:5px 7px;max-width:100%;overflow-wrap:anywhere}
+.quick-group .quick button small{font-size:8px;color:var(--muted);margin-right:3px}
+.quick-loading{font-size:9px;color:var(--muted)}
+@media(max-width:420px){.quick-rankings{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.quick-group{padding:7px}.quick-group h3{font-size:9px}.quick-group .quick{gap:3px}.quick-group .quick button{font-size:8px;padding:5px 6px}}
 
-.up{color:#e5322d!important}.down{color:#1f63e8!important}.flat{color:#8b93a1!important}
-.cards{display:block}.it{padding:11px 12px;border-top:1px solid #eef1f5}.r1{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center}.rk{color:#8995a5;font-weight:800;text-align:center;font-size:12px}
-.nm b{font-size:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.nm small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.px{text-align:right}.px b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.px small{display:block;font-size:11px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
-.r2{display:flex;align-items:center;gap:6px;margin:8px 0 0 34px;flex-wrap:wrap}.chip{background:#eaf1fa;color:#234d7d;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}.dt{color:var(--muted);font-size:10px}.vl{margin-left:auto;font-size:11px;font-weight:700;color:#31445e}
-.bd{font-style:normal;font-size:9px;padding:2px 5px;border-radius:5px;color:#fff}.bd.u{background:#e5322d}.bd.d{background:#1f63e8}
-.sorts{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}.sorts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:11px;color:#738096}.sorts button.selected{background:#eaf1fa;color:#234d7d;font-weight:700}.sorts small{margin-left:auto;font-size:9px;color:var(--muted);text-align:right}
-.sec-t tr[data-s]{cursor:pointer}.sec-t tr.on{background:#eaf1fa}#sec-filter a{margin-left:8px;color:#234d7d}
-@media(max-width:650px){.intro{flex-direction:column;align-items:flex-start;gap:6px}.sorts small{display:none}.tabs button{padding:13px 3px}}
+/* 빠른 검색 순위: 첫 줄은 고정 표시, 나머지는 화살표로 펼치기 */
+.quick-more{grid-column:1 / -1;min-width:0}
+.quick-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:10px;font-weight:700;user-select:none}
+.quick-more summary::-webkit-details-marker{display:none}
+.quick-arrow{font-size:17px;line-height:12px;transition:transform .15s ease}
+.quick-more[open] .quick-arrow{transform:rotate(180deg)}
+.quick-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:420px){.quick-more-grid{gap:5px}.quick-more summary{min-height:34px}}
 
-#summary-breadth{white-space:nowrap;display:block}#summary-breadth span{display:inline!important;margin:0!important;font-size:inherit!important}
-.dbgbar{text-align:center;font-size:10px;margin:0 0 18px}.dbgbar a{color:#6d87a6}.dbgp{margin:0 12px 24px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:11px}.dbgp pre{white-space:pre-wrap;word-break:break-all;background:#f6f8fc;padding:8px;border-radius:8px;max-height:220px;overflow:auto}.dbgp textarea{width:100%}
 
-.more{display:block;width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);background:#f6f8fc;border-radius:10px;color:#234d7d;font-weight:700;font-size:12px}
+/* 관심종목: 전체 시가총액 순위와 동일한 카드 안에 표시 */
+.favorite-group h3{display:flex;align-items:center;gap:6px}
+.favorite-group h3 small{font-size:9px;color:var(--muted);font-weight:500}
+.favorite-list{align-items:flex-start}
+.favorite-chip{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.favorite-chip button{border:0!important;border-radius:0!important;background:transparent!important;color:var(--text)!important}
+.favorite-chip .favorite-load{padding:5px 7px!important;font-size:9px!important;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.favorite-chip .favorite-load:first-letter{color:#d8b153}
+.favorite-chip .favorite-load small{font-size:8px;color:var(--muted);margin-left:3px}
+.favorite-chip .favorite-remove{padding:3px 7px!important;border-left:1px solid var(--line)!important;color:var(--muted)!important;font-size:13px!important}
+.favorite-chip button:active{opacity:.65}
+@media(max-width:420px){.favorite-chip .favorite-load{font-size:8px!important;padding:5px 6px!important}.favorite-chip .favorite-remove{padding:3px 6px!important}}
 
-/* 섹터 분석: 모바일/PC 레이아웃 고정 */
-.sector-list{display:block!important;overflow:hidden}
-.sec-t{width:100%!important;min-width:0!important;table-layout:fixed}
-.sec-t th:nth-child(1),.sec-t td:nth-child(1){width:38%;text-align:left!important}
-.sec-t th:nth-child(2),.sec-t td:nth-child(2){width:14%;text-align:center!important}
-.sec-t th:nth-child(3),.sec-t td:nth-child(3){width:30%;text-align:left!important}
-.sec-t th:nth-child(4),.sec-t td:nth-child(4){width:18%;text-align:right!important}
-.sec-t th,.sec-t td{padding:8px 4px!important;white-space:normal;word-break:keep-all;font-size:12px}
-.sec-t td b{font-size:12px}.sec-t small{font-size:10px;color:var(--muted)}
-.sector-list .more{position:static!important;box-sizing:border-box;width:100%;margin:10px 0 0}
 
-.tabs{display:flex!important;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;white-space:nowrap;padding:11px 14px!important}
+/* 종목명·현재가 아래 일봉 차트 */
+.daily-chart-card{padding:11px 10px 8px;margin-bottom:7px;overflow:hidden}.daily-chart-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.daily-chart-heading b{font-size:12px}.daily-chart-heading span{font-size:9px;color:var(--muted)}.daily-chart{width:100%;height:402px;overflow:visible}.daily-ma-legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px 2px;font-size:9px;font-weight:600}.daily-ma-legend span{white-space:nowrap}.daily-candle-svg{display:block;width:100%;height:356px;overflow:visible}.daily-grid-line{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.daily-axis-text{font-size:9px;fill:var(--muted)}.daily-month-separator{stroke:#aab4c2;stroke-width:1.15;stroke-dasharray:3 4;opacity:.48}.daily-month-label-mobile{display:none}.daily-month-date-row{display:none}@media(max-width:600px){.daily-chart{height:auto;min-height:0;overflow:visible}.daily-candle-svg{height:284px}.daily-axis-text{font-size:10px}.daily-month-label-desktop{display:none}.daily-month-date-row{display:block;position:relative;height:11px;margin:0 7.72% 0 1.15%;padding:0;overflow:visible;z-index:2;flex:none}.daily-month-date-row span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-size:6px;line-height:8px;font-weight:600;color:#9aa6b5;font-variant-numeric:tabular-nums}.daily-month-separator{stroke:#aab4c2;stroke-width:1.15;stroke-dasharray:3 4;opacity:.48}}
 
-#opts[hidden]{display:none}#opts small{margin:0 4px 0 0!important;font-size:11px!important;color:#738096!important}
+.daily-chart-tabs{display:flex;gap:5px;margin:0 0 7px}.daily-chart-tabs button{flex:1;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);color:var(--text);font-size:11px;font-weight:600}.daily-chart-tabs button.active{background:var(--text);color:var(--bg,#fff);border-color:var(--text)}.daily-chart-tabs button:disabled{opacity:.55}
 
-/* 모바일: 탭 3줄(4칸·3칸·4칸) + 아래 가로줄 / PC: 기존 한 줄 유지 */
-@media(max-width:700px){
- .tabs{display:grid!important;grid-template-columns:repeat(12,1fr);gap:6px;overflow:visible!important;padding-bottom:12px!important;margin-bottom:12px;border-bottom:1px solid #d5deea}
- .tabs button{flex:none!important;min-width:0;white-space:normal!important;word-break:keep-all;line-height:1.25;padding:11px 2px!important;font-size:12px;grid-column:span 3;text-align:center}
- .tabs button:nth-child(n+5):nth-child(-n+7){grid-column:span 4}
-}
+.daily-volume-legend{color:var(--muted);font-weight:700}.daily-volume-legend:before{content:"";display:inline-block;width:9px;height:8px;background:#929baa;vertical-align:middle;margin-right:4px;border-radius:1px}
 
-/* 조회 개수 탭 + 상승/보합/하락 상황판 */
-.cnt-tabs{display:flex;gap:6px;margin:0 0 9px}.cnt-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;color:#657286;font-weight:700;font-size:12px}.cnt-tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.board>div{border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;background:var(--card)}.board .bu{background:#fff6f6}.board .bf{background:#f4f5f7}.board .bf span{color:#8b93a1}.board .bdn{background:#f3f7ff}.board span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}.board b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.daily-detail{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0 0 4px 2px;font-size:9px;line-height:12px;min-height:12px;color:var(--muted);font-variant-numeric:tabular-nums}.daily-detail b{color:var(--text);font-weight:700}.daily-detail span{white-space:nowrap}.daily-candle-svg{touch-action:pan-y;cursor:crosshair}.daily-cursor{stroke:var(--text);stroke-width:1;opacity:.55;pointer-events:none}@media(max-width:600px){.daily-detail{font-size:8.5px;gap:1px 6px}}
 
-.etf-opt{margin:-2px 0 10px;display:flex;gap:6px}.etf-opt button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#657286}.etf-opt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.daily-range-tabs{display:flex;gap:3px;margin:0 0 7px}.daily-range-tabs button{flex:1;min-width:0;border:1px solid var(--line);background:#f8f9fb;border-radius:8px;padding:7px 0;font-size:10px;letter-spacing:-.6px;font-weight:700;color:#58667b;white-space:nowrap}.daily-range-tabs button.on{background:#26364f;border-color:#26364f;color:#fff}body.dark .daily-range-tabs button{background:transparent;color:var(--muted)}body.dark .daily-range-tabs button.on{background:#3b5278;border-color:#3b5278;color:#fff}
+
+.inv-card{padding:11px 10px 8px;margin-bottom:7px;overflow:hidden}.inv-chart svg{display:block;max-width:100%;touch-action:pan-y;cursor:crosshair}.inv-detail,.inv-sum{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:9.5px;line-height:13px;color:var(--muted);font-variant-numeric:tabular-nums}.inv-detail{margin:0 0 4px 2px;min-height:13px}.inv-detail b,.inv-sum-label{color:var(--text);font-weight:700}.inv-detail i,.inv-sum i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px}.inv-detail em,.inv-sum em{font-style:normal;font-weight:700}.inv-sum{margin:6px 2px 6px;padding-top:6px;border-top:1px solid var(--line)}.inv-table{max-height:230px;overflow:auto;border-top:1px solid var(--line)}.inv-table table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}.inv-table th{position:sticky;top:0;background:var(--card);color:var(--muted);font-weight:600;padding:5px 3px;text-align:right}.inv-table td{padding:4px 3px;text-align:right;border-top:1px solid var(--line)}.inv-table th:first-child,.inv-table td:first-child{text-align:left;color:var(--text)}
 
 /* 새로고침 버튼: '시장 수급 분석' 화면의 버튼과 동일한 모양 */
-button#refresh.refresh{font:inherit;cursor:pointer;width:34px;height:34px;padding:0;border:1px solid var(--line);background:#f8f9fb;border-radius:10px;color:#657287;font-size:17px;font-weight:400;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-button#refresh.refresh:active{background:#eaf0f7}
-button#refresh.refresh:disabled{opacity:.55}
-@media(max-width:650px){button#refresh.refresh{font-size:17px;padding:0}}
+.tools button#refresh{font:inherit;cursor:pointer;width:34px;height:34px;padding:0;border:1px solid var(--line);background:#f8f9fb;border-radius:10px;color:#657287;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.tools button#refresh:active{background:#eaf0f7}
+.tools button#refresh:disabled{opacity:.55}
 
-/* 명암 버튼 (새로고침 버튼 왼쪽) */
-.tools{display:flex;align-items:center;gap:6px}
-button#theme.theme-btn{font:inherit;cursor:pointer;width:34px;height:34px;padding:0;border:1px solid var(--line);background:#f8f9fb;border-radius:10px;color:#657287;font-size:17px;font-weight:400;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-button#theme.theme-btn:active{background:#eaf0f7}
 
-/* 다크 모드 */
-html.dark{color-scheme:dark;--bg:#151a22;--card:#202733;--line:#303a49;--text:#edf1f6;--muted:#9aa6b8;--navy:#38577f}
-html.dark header{background:#1c232eed}
-html.dark .refresh,html.dark button#refresh.refresh,html.dark button#theme.theme-btn{background:#202733;border-color:var(--line);color:#c3cddb}
-html.dark button#refresh.refresh:active,html.dark button#theme.theme-btn:active{background:#2a3343}
-html.dark .tabs button,html.dark .cnt-tabs button,html.dark .etf-opt button,html.dark .filters button,html.dark .sorts button,html.dark .anchors a{background:#202733;border-color:var(--line);color:#aab5c5}
-html.dark .tabs button.active,html.dark .cnt-tabs button.active,html.dark .etf-opt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-html.dark .filters button.selected,html.dark .sorts button.selected{background:#2a3a52;border-color:#3b5278;color:#cfe0f7}
-html.dark .tabs button small{color:#7f8ca0}
-html.dark .tabs{border-bottom-color:#303a49}
-html.dark .trend li,html.dark .more,html.dark .dbgp pre{background:#1a212c}
-html.dark .more{color:#cfe0f7}
-html.dark .chip{background:#2a3a52;color:#cfe0f7}
-html.dark .vl,html.dark .metric{color:#d5deea}
-html.dark .it,html.dark td,html.dark .sec-t th,html.dark .sec-t td{border-color:#2a3343}
-html.dark thead{background:#1a212c}
-html.dark .bar{background:#2c3646}
-html.dark .board .bu{background:#2b1f26}
-html.dark .board .bf{background:#232a35}
-html.dark .board .bdn{background:#1e2735}
-html.dark .sec-t tr.on{background:#2a3a52}
-html.dark #sec-filter a{color:#cfe0f7}
-html.dark .dbgp{background:#202733}
-html.dark #opts small{color:#9aa6b8!important}
-html.dark .up{color:#ff6b6b!important}
-html.dark .down{color:#5b9bff!important}
-html.dark .flat{color:#9aa6b8!important}
-html.dark footer a{color:#8fb0d6}
-html.dark .eyebrow{color:#7fa3cc}
+/* 종목별 전자공시 바로가기 */
+.dart-link-wrap{padding:2px 0 6px;text-align:center}.dart-link{display:block;width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:12px;font-weight:700;text-decoration:none;text-align:center}.dart-link:active{opacity:.75}
 
-/* v23 daily archive: additive styles only */
-.archive-card{margin-top:16px}.archive-controls{display:grid;grid-template-columns:auto minmax(110px,1fr) auto minmax(120px,1fr);gap:8px;align-items:center;margin:12px 0}.archive-controls label{font-size:12px;color:var(--muted,#718096)}.archive-controls select,.archive-card button{min-width:0;border:1px solid var(--line,#dce3ed);border-radius:10px;padding:9px 10px;background:var(--card,#fff);color:inherit;font:inherit}.archive-card .section-head button{font-size:12px}.archive-item{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line,#e5eaf1)}.archive-item:last-child{border-bottom:0}.archive-rank{width:25px;font-weight:800;color:var(--muted,#718096)}.archive-name{flex:1;min-width:0}.archive-name b{display:block}.archive-name small{color:var(--muted,#718096)}.archive-price{text-align:right;font-weight:700}.archive-price small{display:block;font-weight:500}.archive-price .up{color:#e34b4b}.archive-price .down{color:#367bd6}.archive-empty{padding:18px;text-align:center;color:var(--muted,#718096)}@media(max-width:560px){.archive-controls{grid-template-columns:1fr 1fr}.archive-controls label{display:none}}
+/* DART 공시 프레임: 데스크톱 중앙 정렬 및 모바일 화면폭 맞춤 */
+.dart-modal[hidden]{display:none!important}.dart-modal{position:fixed;inset:0;z-index:1000;background:rgba(12,20,32,.62);display:flex;align-items:center;justify-content:center;padding:12px}.dart-modal-panel{width:min(780px,100%);max-height:calc(100vh - 24px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 50px #0004;overflow:auto}.dart-modal-head{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}.dart-modal-head strong{font-size:12px}.dart-modal-head button{border:0;background:transparent;color:var(--text);font-size:18px;width:32px;height:32px}.dart-modal-viewport{width:100%;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding:0}.dart-frame-stage{position:relative;flex:0 0 auto;overflow:hidden}.dart-frame-stage iframe{display:block;width:750px;height:900px;max-width:none;border:0;transform-origin:top left;background:#fff}.dart-modal-open{overflow:hidden}
+@media(max-width:600px){.dart-modal{padding:8px}.dart-modal-panel{width:100%;max-height:calc(100vh - 16px);border-radius:11px}.dart-modal-head{height:38px}.dart-modal-viewport{justify-content:center}}
 
-/* v24: independent filters and analysis for saved archive */
-.archive-count-tabs{margin:12px 0 8px}.archive-etf{margin:6px 0 12px}.archive-anchors{margin:10px 0 14px}.archive-analysis{margin:12px 0;padding:12px;border:1px solid var(--line,#dce3ed);border-radius:14px;background:var(--card,#fff)}.archive-analysis h3{font-size:15px;margin:0}.archive-analysis .section-head p{margin:4px 0 0}.archive-analysis .trend{margin:8px 0 0;padding-left:18px}.archive-market-filters{display:flex;gap:5px;margin-top:8px}.archive-market-filters button,.archive-sort button{border:1px solid var(--line,#dce3ed);border-radius:9px;padding:7px 10px;background:var(--card,#fff);color:inherit;font:inherit;font-size:12px}.archive-market-filters button.selected,.archive-sort button.selected{background:var(--accent-soft,#eaf2ff);border-color:var(--accent,#8bb4e8);font-weight:700}.archive-sort{margin:8px 0}.archive-analysis .sec-t{width:100%}.archive-analysis .sec-t td,.archive-analysis .sec-t th{padding:8px 5px}
+/* OpenDART quarterly financial panel */
+.dart-financial-card{margin-top:14px;padding:16px;overflow:hidden}
+.dart-financial-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dart-financial-head h3{margin:4px 0 5px;font-size:17px}
+.dart-financial-head p{margin:0;color:var(--muted,#8490a3);font-size:12px;line-height:1.5}
+.dart-refresh{flex:none;border:1px solid var(--line,#dce2eb);background:var(--surface,#fff);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--text,#202938)}
+.dart-financial-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.dart-financial-summary>div{min-width:0;background:var(--soft,#f5f7fa);border-radius:10px;padding:11px 9px}
+.dart-financial-summary small{display:block;font-size:10px;color:var(--muted,#8490a3);margin-bottom:6px}
+.dart-financial-summary b{font-size:15px;display:block;overflow-wrap:anywhere}
+.dart-financial-chart-wrap{border-top:1px solid var(--line,#e5e9ef);padding-top:13px}
+.dart-financial-chart-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}
+.dart-financial-chart-title small{color:var(--muted,#8490a3);font-size:10px}
+.dart-financial-chart{min-height:150px;padding:12px 0 4px}
+.dart-bars{height:132px;display:flex;align-items:stretch;justify-content:space-around;gap:5px;border-bottom:1px solid var(--line,#dce2eb)}
+.dart-bar-group{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dart-bar-set{height:calc(100% - 17px);width:100%;position:relative;display:flex;align-items:stretch;justify-content:center;gap:2px}
+.dart-bar-set:before{content:"";position:absolute;z-index:1;left:0;right:0;top:var(--dart-zero,100%);border-top:1px dashed var(--muted,#8490a3);pointer-events:none}
+.dart-bar-set i{display:block;position:absolute;width:23%;max-width:13px;min-height:0;border-radius:3px 3px 0 0}
+.dart-bar-set i.negative{border-radius:0 0 3px 3px}
+.dart-bar-set .revenue,.dart-chart-legend .revenue{background:#648bd8}
+.dart-bar-set .operating,.dart-chart-legend .operating{background:#e16c72}
+.dart-bar-set .net,.dart-chart-legend .net{background:#39a58b}
+.dart-bar-group small{font-size:9px;color:var(--muted,#8490a3);white-space:nowrap}
+.dart-chart-legend{display:flex;justify-content:center;gap:15px;margin-top:9px;font-size:10px;color:var(--muted,#8490a3)}
+.dart-chart-legend span{display:flex;align-items:center;gap:5px}
+.dart-chart-legend i{width:8px;height:8px;border-radius:2px}
+.dart-financial-table-wrap{overflow-x:auto;margin-top:12px}
+.dart-financial-table{border-collapse:collapse;width:100%;min-width:460px;font-size:11px;font-variant-numeric:tabular-nums}
+.dart-financial-table th,.dart-financial-table td{padding:9px 7px;border-bottom:1px solid var(--line,#e5e9ef);text-align:right;white-space:nowrap}
+.dart-financial-table th{color:var(--muted,#8490a3);font-weight:600;background:var(--soft,#f7f8fa)}
+.dart-financial-table th:first-child,.dart-financial-table td:first-child{text-align:left}
+.dart-financial-table td.negative{color:#3979d8}
+.dart-financial-note{font-size:10px;line-height:1.6;color:var(--muted,#8490a3);margin:10px 0 0}
+@media(max-width:520px){.dart-financial-card{padding:13px}.dart-financial-summary{gap:5px}.dart-financial-summary>div{padding:9px 7px}.dart-financial-summary b{font-size:13px}.dart-financial-head h3{font-size:15px}}
 
-/* v25: archive history collapse, market partition selector and sector expansion */
-.archive-expand{width:100%;margin:8px 0 12px;text-align:center;font-weight:800}
-.archive-market-top{display:flex;gap:6px;margin:10px 0 8px}
-.archive-market-top button{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 8px;background:var(--card);color:inherit;font:inherit;font-size:12px;font-weight:700}
-.archive-market-top button.selected{background:var(--accent-soft,#eaf2ff);border-color:var(--accent,#8bb4e8);font-weight:800}
-.archive-sector-more{margin-top:8px}
-#archive-content[hidden]{display:none!important}
-html.dark .archive-market-top button{background:#202733;border-color:var(--line);color:#aab5c5}
-html.dark .archive-market-top button.selected{background:#2a3a52;border-color:#3b5278;color:#cfe0f7}
 
-/* v27: explicit archive query control */
-.archive-controls{grid-template-columns:auto minmax(100px,1fr) auto minmax(110px,1fr) auto}
-.archive-query{min-width:64px!important;font-weight:800!important;background:var(--accent-soft,#eaf2ff)!important;border-color:var(--accent,#8bb4e8)!important}
-.archive-query:disabled{opacity:.65;cursor:wait}
-@media(max-width:560px){.archive-controls{grid-template-columns:1fr 1fr auto;gap:7px}.archive-controls label{display:none}.archive-controls select{width:100%}.archive-query{grid-column:auto}}
+/* DART quarterly earnings surprise comparison - independent panel */
+.dart-surprise-card{margin-top:10px;padding:14px 16px;overflow:hidden}
+.dart-surprise-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.dart-surprise-heading .eyebrow{font-size:9px;letter-spacing:.08em;color:var(--muted,#8490a3)}
+.dart-surprise-heading>b{font-size:13px;color:var(--text)}
+.dart-surprise-result{display:flex;flex-direction:column;gap:5px;border-radius:10px;padding:13px 12px;background:var(--soft,#f5f7fa);font-variant-numeric:tabular-nums}
+.dart-surprise-result strong{font-size:16px;line-height:1.4;font-weight:800}
+.dart-surprise-result small{font-size:10px;line-height:1.5;color:var(--muted,#8490a3)}
+.dart-surprise-result.surprise strong{color:#df5967}
+.dart-surprise-result.hit strong{color:#858b95}
+.dart-surprise-result.shock strong{color:#3979d8}
+.dart-surprise-result.actual-only strong{color:var(--text)}
+@media(max-width:520px){.dart-surprise-card{padding:12px}.dart-surprise-result{padding:11px}.dart-surprise-result strong{font-size:14px}}
 
-.archive-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.archive-actions button{font-size:12px}.archive-actions #manual-recovery{font-weight:800;background:var(--accent-soft,#eaf2ff);border-color:var(--accent,#8bb4e8)}.archive-actions button:disabled{opacity:.6;cursor:wait}
+/* V18: restore full visual styling for the earnings surprise table */
+.dart-surprise-table-state{display:block;width:100%;min-width:0;padding:0;background:transparent;border-radius:0;gap:0;overflow:hidden}
+.dart-surprise-table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line,#e5e9ef);border-radius:10px;background:var(--card,#fff)}
+.dart-surprise-table{width:100%;min-width:610px;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:11px;line-height:1.45;font-variant-numeric:tabular-nums}
+.dart-surprise-table th,.dart-surprise-table td{padding:11px 9px;border-bottom:1px solid var(--line,#e5e9ef);text-align:right;white-space:nowrap;color:var(--text,#263244);vertical-align:middle}
+.dart-surprise-table thead th{background:var(--soft,#f5f7fa);color:var(--muted,#788497);font-size:10px;font-weight:700;text-align:right}
+.dart-surprise-table th:first-child,.dart-surprise-table td:first-child{text-align:left;padding-left:12px}
+.dart-surprise-table tbody tr:last-child td{border-bottom:0}
+.dart-surprise-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft,#f5f7fa) 48%,transparent)}
+.dart-surprise-table td.period{font-weight:750;color:var(--text,#263244)}
+.dart-surprise-table td.compare{font-weight:700}
+.dart-surprise-table .dart-compare-number.positive{color:#d84b57}
+.dart-surprise-table .dart-compare-number.negative{color:#3478cf}
+.dart-surprise-table .dart-compare-number.neutral{color:var(--muted,#788497)}
+.dart-surprise-table .dart-compare-bracket{color:var(--muted,#98a1af);padding:0 1px}
+.dart-surprise-table .dart-earnings-verdict{display:inline-block;padding:4px 7px;border-radius:6px;font-size:9px;font-weight:800;letter-spacing:-.02em;background:var(--soft,#f5f7fa);white-space:nowrap}
+.dart-surprise-table .dart-earnings-verdict.positive{color:#d84b57;background:rgba(216,75,87,.10)}
+.dart-surprise-table .dart-earnings-verdict.negative{color:#3478cf;background:rgba(52,120,207,.10)}
+.dart-surprise-table .dart-earnings-verdict.neutral{color:var(--muted,#788497);background:var(--soft,#f5f7fa)}
+.dart-surprise-table-note{margin:8px 2px 0;color:var(--muted,#8490a3);font-size:10px;line-height:1.55}
+@media(max-width:520px){.dart-surprise-table{min-width:590px;font-size:10px}.dart-surprise-table th,.dart-surprise-table td{padding:10px 8px}.dart-surprise-table-note{font-size:9px}}
 
-/* V36 market breadth: desktop one row (six counters), mobile two rows */
-.market-breadth{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 7px;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.breadth-market{min-width:0}
-.breadth-market-title{font-size:12px;font-weight:800;display:flex;align-items:baseline;gap:6px;margin:0 0 5px 2px}
-.breadth-market-title span{font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.3px}
-.breadth-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.breadth-cell{min-width:0;text-align:center;padding:7px 2px;border-radius:8px;background:#f7f9fc}
-.breadth-cell small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;letter-spacing:-.2px}
-.breadth-cell b{display:block;font-size:14px;font-variant-numeric:tabular-nums;margin-top:3px;white-space:nowrap}
-.breadth-meta{grid-column:1/-1;font-size:9px;color:var(--muted);text-align:right;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.archive-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-.archive-actions button{font-size:11px!important;padding:7px 8px!important}
-html.dark .breadth-cell{background:#202733}
-@media(max-width:650px){.market-breadth{grid-template-columns:1fr;padding:7px 5px;margin-bottom:9px;gap:7px}.breadth-market-title{font-size:11px;margin-bottom:4px}.breadth-cells{gap:3px}.breadth-cell{padding:6px 1px}.breadth-cell small{font-size:9px;letter-spacing:-.25px}.breadth-cell b{font-size:13px}.breadth-meta{font-size:8px}.archive-actions{width:100%;justify-content:flex-start}}
 
-/* V36 selected-date market breadth in daily archive */
-.archive-bread{border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;background:var(--card)}.archive-bread-title{font-size:12px;font-weight:800;margin-bottom:6px}.archive-bread-markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.archive-bread-market{min-width:0}.archive-bread-market>b{display:block;font-size:11px;margin:0 0 4px}.archive-bread-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.archive-bread-cells span{border-radius:6px;background:#f7f9fc;padding:5px 2px;text-align:center;font-size:9px;white-space:nowrap}.archive-bread-cells strong{font-size:12px;font-variant-numeric:tabular-nums;margin-left:2px}.archive-bread .breadth-meta{margin-top:5px}html.dark .archive-bread-cells span{background:#202733}@media(max-width:650px){.archive-bread-markets{grid-template-columns:1fr;gap:6px}}
-/* V38: each market card combines index summary and 3 breadth counters */
-.market-breadth{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
-.breadth-market{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
-.breadth-index{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 1px 9px}
-.breadth-index>b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
-.breadth-index>div{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.breadth-index strong{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-.breadth-index small{font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}
-.archive-bread-markets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.archive-bread-market{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--card)}
-.archive-bread-index{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:3px 0 7px}
-.archive-bread-index>strong{font-size:18px;font-variant-numeric:tabular-nums}
-.archive-bread-index>span{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.archive-bread-index em{font-size:11px;font-style:normal;font-weight:800}
-.archive-bread-index small{font-size:9px;font-weight:700}
-@media(max-width:650px){.market-bread-depth{grid-template-columns:1fr}.market-bread-depth .breadth-market{width:100%}.market-breadth{grid-template-columns:1fr}.breadth-index>b{font-size:21px}.archive-bread-markets{grid-template-columns:1fr}.archive-bread-index>strong{font-size:17px}}
-/* V40: mobile KOSPI/KOSDAQ market cards stay side-by-side */
-@media(max-width:650px){.market-bread-depth{grid-template-columns:repeat(2,minmax(0,1fr))}.market-bread-depth .breadth-market{width:auto}.market-breadth{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px}.breadth-market{padding:6px}.breadth-index{gap:3px;margin:1px 0 5px}.breadth-index> b{font-size:16px}.breadth-index strong{font-size:9px}.breadth-index small{font-size:8px}.breadth-market-title{font-size:10px}.breadth-cells{gap:2px}.breadth-cell{padding:4px 1px}.breadth-cell small{font-size:8px;letter-spacing:-.35px}.breadth-cell b{font-size:11px}.archive-bread-markets{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.archive-bread-market{padding:5px}.archive-bread-index{gap:3px;margin:1px 0 5px}.archive-bread-index>strong{font-size:14px}.archive-bread-index em{font-size:9px}.archive-bread-index small{font-size:8px}.archive-bread-cells{gap:2px}.archive-bread-cells span{font-size:8px;padding:4px 1px}.archive-bread-cells strong{font-size:10px}}
+/* V19: DART 표 가독성 및 모바일 한 화면 표시 - 데이터/조회 기능 변경 없음 */
+.dart-financial-table-wrap,
+.dart-surprise-table-scroll{
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+}
+.dart-financial-table,
+.dart-surprise-table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+}
+.dart-financial-table th,
+.dart-surprise-table th{
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  vertical-align:middle;
+}
+.dart-financial-table th:first-child,
+.dart-financial-table td:first-child,
+.dart-surprise-table th:first-child,
+.dart-surprise-table td:first-child{
+  text-align:center;
+  padding-left:3px;
+  padding-right:3px;
+}
+/* 표 안의 숫자 데이터는 오른쪽, 텍스트 데이터는 가운데 */
+.dart-financial-table td:not(:first-child){text-align:right}
+.dart-financial-table td:first-child{text-align:center}
+.dart-surprise-table td:not(.period):not(.dart-earnings-verdict-cell){text-align:right}
+.dart-surprise-table td.period,
+.dart-surprise-table td:last-child{text-align:center}
+.dart-surprise-table td:last-child .dart-earnings-verdict{display:inline-block;text-align:center}
+.dart-surprise-table thead th:last-child{text-align:center}
+.dart-financial-table th:nth-child(1){width:17%}
+.dart-financial-table th:nth-child(2),
+.dart-financial-table th:nth-child(3),
+.dart-financial-table th:nth-child(4){width:21%}
+.dart-financial-table th:nth-child(5){width:20%}
+.dart-surprise-table th:nth-child(1){width:15%}
+.dart-surprise-table th:nth-child(2),
+.dart-surprise-table th:nth-child(3),
+.dart-surprise-table th:nth-child(4),
+.dart-surprise-table th:nth-child(5){width:17%}
+.dart-surprise-table th:nth-child(6){width:17%}
+.dart-financial-table th,.dart-financial-table td,
+.dart-surprise-table th,.dart-surprise-table td{
+  padding:8px 5px;
+}
+@media(max-width:600px){
+  .dart-financial-table-wrap,.dart-surprise-table-scroll{overflow:hidden}
+  .dart-financial-table,.dart-surprise-table{min-width:0;width:100%;table-layout:fixed}
+  .dart-financial-table{font-size:8px}
+  .dart-financial-table th,.dart-financial-table td{padding:7px 2px;font-size:8px;letter-spacing:-.35px}
+  .dart-financial-table th{line-height:1.2}
+  .dart-surprise-table{font-size:7px;line-height:1.25}
+  .dart-surprise-table th,.dart-surprise-table td{padding:8px 1px;font-size:7px;letter-spacing:-.45px}
+  .dart-surprise-table thead th{font-size:7px;line-height:1.2;white-space:normal}
+  .dart-surprise-table td{white-space:nowrap}
+  .dart-surprise-table td.period{padding-left:1px;padding-right:1px}
+  .dart-surprise-table .dart-earnings-verdict{font-size:6.5px;padding:3px 1px;letter-spacing:-.5px;white-space:normal;line-height:1.15}
+  .dart-surprise-table-note{font-size:8px;line-height:1.35}
+}
+@media(max-width:360px){
+  .dart-financial-table th,.dart-financial-table td{font-size:7px;padding-left:1px;padding-right:1px}
+  .dart-surprise-table th,.dart-surprise-table td{font-size:6.5px;letter-spacing:-.55px}
+  .dart-surprise-table .dart-earnings-verdict{font-size:6px}
+}
 
-/* V42: archive actions order, single-line mobile and right aligned */
-@media(max-width:650px){.archive-actions{width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:4px}.archive-actions button{flex:0 0 auto;white-space:nowrap;font-size:10px!important;padding:5px 5px!important;min-width:0}}
+/* V21: Surprise 판정 문구/배지 및 마지막 표 제목 정렬 보정 */
+.dart-surprise-table thead th:nth-child(2),
+.dart-surprise-table thead th:nth-child(3),
+.dart-surprise-table thead th:nth-child(4),
+.dart-surprise-table thead th:nth-child(5){
+  text-align:center !important;
+}
+.dart-surprise-table tbody td:last-child{
+  text-align:center !important;
+  vertical-align:middle;
+}
+.dart-surprise-table tbody td:last-child .dart-earnings-verdict{
+  display:flex !important;
+  width:max-content;
+  max-width:100%;
+  margin-left:auto;
+  margin-right:auto;
+  justify-content:center;
+  align-items:center;
+  text-align:center !important;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .dart-surprise-table tbody td:last-child .dart-earnings-verdict{
+    width:100%;
+    padding-left:1px;
+    padding-right:1px;
+  }
+}
 
-/* V43: enforce archive button order regardless of layout or prior CSS overrides */
-.archive-actions{display:flex!important;align-items:center;justify-content:flex-end!important;gap:4px;flex-wrap:nowrap!important}
-.archive-actions #archive-refresh{order:1!important}
-.archive-actions #archive-delete{order:2!important}
-.archive-actions #manual-recovery{order:3!important}
-@media(max-width:650px){.archive-actions{width:100%;max-width:100%;margin-left:auto;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:3px!important}.archive-actions button{flex:0 0 auto!important;white-space:nowrap!important;font-size:9px!important;padding:5px 4px!important;letter-spacing:-.25px}}
 
-/* V44: dedicated visible result area for manual archive recovery */
-.recovery-result{white-space:pre-wrap;line-height:1.5;margin:8px 0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:12px}
-.recovery-result[hidden]{display:none!important}
+/* DART 기업 펀더멘털 분석 */
+.dart-fundamental-card{margin-top:14px;padding:16px;overflow:hidden}
+.dart-fundamental-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dart-fundamental-head h3{margin:4px 0 5px;font-size:17px}
+.dart-fundamental-head p{margin:0;color:var(--muted,#8490a3);font-size:12px;line-height:1.5}
+.dart-fundamental-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0}
+.dart-period-switch{display:flex;gap:4px;background:var(--soft,#f5f7fa);padding:3px;border-radius:9px}
+.dart-period-switch button{border:0;background:transparent;color:var(--muted,#8490a3);padding:8px 11px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.dart-period-switch button.active{background:var(--card,#fff);color:var(--text,#182230);box-shadow:0 1px 4px #00000012}
+.dart-refresh.secondary{background:var(--soft,#f5f7fa);color:var(--text,#182230)}
+.dart-fundamental-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.dart-fundamental-metric{background:var(--soft,#f5f7fa);padding:10px;border-radius:9px;min-width:0}
+.dart-fundamental-metric small{display:block;color:var(--muted,#8490a3);font-size:10px;margin-bottom:6px}
+.dart-fundamental-metric b{display:block;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.dart-fundamental-metric em{display:block;font-style:normal;font-size:9px;color:var(--muted,#8490a3);margin-top:4px}
+.dart-fundamental-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.dart-fundamental-chart-card{min-width:0;border:1px solid var(--line,#e5e9ef);border-radius:10px;padding:10px}
+.dart-fundamental-chart-card>b{display:block;font-size:12px}
+.dart-fundamental-chart-card>small{display:block;color:var(--muted,#8490a3);font-size:9px;margin-top:3px}
+.dart-line-chart{height:auto;margin-top:8px;position:relative;overflow:visible}
+.dart-line-chart svg{width:100%;height:118px;display:block;overflow:visible}
+.dart-line-chart .gridline{stroke:var(--line,#e5e9ef);stroke-width:1;stroke-dasharray:3 3}
+.dart-line-chart .series-line{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dart-line-chart .series-point{stroke:var(--card,#fff);stroke-width:1.5}
+.dart-line-chart .axis-label{fill:var(--muted,#8490a3);font-size:8px}
+.dart-line-legend{display:flex;flex-wrap:wrap;gap:12px;margin:2px 0 5px;font-size:12px;color:var(--text,#182230)}
+.dart-line-legend span{display:inline-flex;align-items:center;gap:6px}
+.dart-line-legend i{width:22px;height:4px;display:inline-block;border-radius:3px;flex:none}
+.dart-line-legend b{font-size:12px;font-weight:800}
+.dart-fundamental-production{margin-top:13px;padding:11px;background:var(--soft,#f5f7fa);border-radius:9px}
+.dart-fundamental-production>b{font-size:12px}
+.dart-fundamental-production p,.dart-fundamental-empty{font-size:10px;color:var(--muted,#8490a3);line-height:1.55;margin:5px 0 0}
+.dart-fundamental-table-wrap{overflow-x:auto;margin-top:12px}
+.dart-fundamental-table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dart-fundamental-table th,.dart-fundamental-table td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line,#e5e9ef)}
+.dart-fundamental-table th{text-align:center}.dart-fundamental-table td:first-child{text-align:center}
+.dart-fundamental-table th{color:var(--muted,#8490a3);background:var(--soft,#f7f8fa);font-weight:600}
+.dart-fundamental-table td.negative{color:#3979d8}
+@media(max-width:520px){.dart-fundamental-card{padding:13px}.dart-fundamental-head h3{font-size:15px}.dart-fundamental-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dart-fundamental-metric b{font-size:13px}.dart-fundamental-chart-grid{gap:7px}.dart-fundamental-chart-card{padding:8px}.dart-line-chart svg{height:105px}.dart-period-switch button{padding:7px 8px;font-size:10px}.dart-fundamental-table{font-size:9px}}
+
+/* 그래프 범례: 색상과 항목명이 모바일에서도 분명하게 보이도록 표시 */
+.dart-line-legend{gap:12px;margin-top:5px;font-size:10px;font-weight:600}
+.dart-line-legend i{width:18px;height:3px}
+
+/* V25 생산시설 가동률 표시 */
+.dart-utilization-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,#e6eaf1)}
+.dart-utilization-row:last-child{border-bottom:0}
+.dart-utilization-row strong{font-size:15px}
+
+/* Investor trend display mode tabs */
+.inv-mode-tabs{margin-top:8px;margin-bottom:8px}
+
+/* V28: 모바일 DART 그래프 가로폭 및 가독성 개선 */
+.dart-bar-legend{margin-bottom:7px}
+.dart-bar-legend i{height:10px;width:10px;border-radius:2px}
+.dart-line-chart svg{height:190px}
+@media(max-width:520px){
+ .dart-fundamental-chart-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .dart-fundamental-chart-card{width:100%;box-sizing:border-box;padding:12px}
+ .dart-line-chart{width:100%;margin-top:10px}
+ .dart-line-chart svg{width:100%;height:230px}
+ .dart-fundamental-chart-card>b{font-size:14px}
+ .dart-fundamental-chart-card>small{font-size:11px}
+ .dart-line-legend{font-size:12px;gap:14px}
+}
+
+/* V31: DART 펀더멘털 분석 영역별 그룹 */
+.dart-fundamental-section{margin-top:16px}
+.dart-fundamental-section>h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--text,#182230)}
+.dart-fundamental-section .dart-fundamental-chart-grid{margin-top:0}
+@media(max-width:520px){.dart-fundamental-section{margin-top:14px}.dart-fundamental-section>h4{font-size:12px}}
+
+/* V33: 펀더멘털 표를 관련 항목별로 분리해 가로 스크롤 없이 표시 */
+.dart-fundamental-data-tables{margin-top:16px}
+.dart-fundamental-data-tables>h4{font-size:14px;margin:0 0 10px}
+.dart-fundamental-table-group{margin-top:12px}
+.dart-fundamental-table-group h5{font-size:11px;margin:0 0 5px;color:var(--muted,#8490a3)}
+.dart-fundamental-table-wrap{overflow-x:hidden;margin-top:0}
+.dart-fundamental-table{width:100%;table-layout:fixed;white-space:normal;font-size:11px}
+.dart-fundamental-table th,.dart-fundamental-table td{padding:8px 5px;overflow-wrap:anywhere}
+.dart-fundamental-table th:first-child,.dart-fundamental-table td:first-child{width:23%}
+@media(max-width:520px){.dart-fundamental-data-tables>h4{font-size:13px}.dart-fundamental-table{font-size:10px}.dart-fundamental-table th,.dart-fundamental-table td{padding:7px 3px}.dart-fundamental-table th:first-child,.dart-fundamental-table td:first-child{width:24%}.dart-fundamental-table-group h5{font-size:11px}}
+
+
+/* 투자자 동향 표시 방식: 선택된 탭만 짙은색으로 표시 */
+.inv-mode-tabs button[aria-pressed="true"]{
+  background:var(--text)!important;
+  color:var(--bg,#fff)!important;
+  border-color:var(--text)!important;
+}
+.inv-mode-tabs button[aria-pressed="false"]{
+  background:var(--surface,transparent);
+  color:var(--text);
+  border-color:var(--line);
+}
+
+/* V47: PC 최근 6분기 영업이익 그래프만 가로폭 축소 (모바일 유지) */
+@media(min-width:601px){
+ .chart-scroll{width:50%;margin-left:auto;margin-right:auto}
+ /* 음수 분기에서 SVG 내부 기간 라벨 대신 외부 .labels를 사용할 때도
+    차트와 동일한 폭을 유지해 6개 기간이 각 막대 아래에 정렬되도록 한다. */
+ .labels{width:100%;margin-left:0;margin-right:0}
+}
+
+
+/* 상단 요약 지표 사이의 주당지표·가치 분석 펼침 영역 */
+.dart-per-share-details{margin:8px 0 10px;padding:0;overflow:hidden}
+.dart-per-share-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;gap:8px;min-height:42px;padding:11px 38px;font-size:13px;font-weight:800;color:var(--text,#182230);text-align:center;user-select:none}
+.dart-per-share-details>summary::-webkit-details-marker{display:none}
+.dart-per-share-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;line-height:1;color:var(--muted,#8490a3);transition:transform .18s ease}
+.dart-per-share-details[open] .dart-per-share-arrow{transform:translateY(-50%) rotate(180deg)}
+.dart-per-share-details>.dart-fundamental-section,.dart-per-share-details>.dart-fundamental-data-tables{padding:0 12px 12px;margin-top:0}
+.dart-per-share-details .dart-fundamental-data-tables{margin-top:4px}
+@media(max-width:520px){.dart-per-share-details>summary{min-height:40px;padding:10px 12px;font-size:12px}.dart-per-share-details>.dart-fundamental-section,.dart-per-share-details>.dart-fundamental-data-tables{padding-left:9px;padding-right:9px}}
+
+/* V65: 주당지표는 DART 분석과 분리된 네이버 투자지표 영역 */
+.dart-per-share-content{padding:0 12px 12px}
+.dart-per-share-period-switch{margin:0 0 12px}
+.dart-per-share-status{margin:8px 2px 0;color:var(--muted,#8490a3);font-size:11px;text-align:right}
+@media(max-width:520px){.dart-per-share-content{padding-left:9px;padding-right:9px}}
+
+/* V74: 주당지표 기간 선택 영역은 버튼 폭에 맞추고 불필요한 회색 여백 제거 */
+.dart-per-share-period-switch{display:inline-flex!important;width:max-content;max-width:100%;flex:0 0 auto;align-self:flex-start;}
+.dart-per-share-period-switch button{flex:0 0 auto;white-space:nowrap;}
+/* V74: 그래프 범례를 개별 표시/숨김 토글로 사용 */
+.dart-line-legend .dart-series-toggle{appearance:none;border:0;background:transparent;color:inherit;display:inline-flex;align-items:center;gap:6px;padding:3px 2px;margin:0;font:inherit;cursor:pointer;border-radius:5px}
+.dart-line-legend .dart-series-toggle.is-off{opacity:.32;text-decoration:line-through}
+.dart-line-legend .dart-series-toggle:focus-visible{outline:2px solid var(--accent,#5276a3);outline-offset:2px}
+
+/* V77: DART 최신 분기 핵심 지표를 의미별로 구분 */
+.dart-fundamental-metrics{display:block}
+.dart-fundamental-metric-group{margin:12px 0 16px}
+.dart-fundamental-metric-group>h5{margin:0 0 7px;font-size:11px;font-weight:800;color:var(--muted,#8490a3)}
+.dart-fundamental-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media(max-width:520px){.dart-fundamental-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dart-fundamental-metric-group{margin:10px 0 14px}}
+.dart-fundamental-metrics-period{margin:10px 0 4px;font-size:11px;font-weight:800;color:var(--text,#182230)}
