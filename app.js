@@ -474,7 +474,7 @@ function renderArchive(){
  const rows=archiveBase();
  let list=rows.slice();
  if(archiveSort==='rate')list.sort((a,b)=>(b.rate??-Infinity)-(a.rate??-Infinity));
- box.innerHTML=list.length?list.map((x,i)=>{const c=cls3(x.rate),rate=x.rate==null?'—':(x.rate>0?'+':'')+x.rate.toFixed(2)+'%';const mk=String(x.market||'').includes('KOSDAQ')?'코스닥':String(x.market||'').includes('KOSPI')?'코스피':'';return `<div class="archive-item"><span class="archive-rank">${i+1}</span><div class="archive-name"><b>${escapeHtml(x.name)}</b><small>${escapeHtml(x.code)}${mk?' · '+mk:''} · ${escapeHtml(x.sector||'업종 미확인')}</small></div><div class="archive-price ${c}">${fmt(x.price)}<small>${rate}</small></div></div>`}).join(''):'<div class="archive-empty">선택한 조건에 해당하는 저장 종목이 없습니다.</div>';
+ box.innerHTML=list.length?list.map((x,i)=>{const c=cls3(x.rate),rate=x.rate==null?'—':(x.rate>0?'+':'')+x.rate.toFixed(2)+'%';const mk=String(x.market||'').includes('KOSDAQ')?'코스닥':String(x.market||'').includes('KOSPI')?'코스피':'';return `<div class="archive-item"><span class="archive-rank">${i+1}</span><div class="archive-name"><b><a href="https://sy-j11.github.io/s/?stock=${encodeURIComponent(x.name)}" style="color:inherit;text-decoration:none">${escapeHtml(x.name)}</a></b><small>${escapeHtml(x.code)}${mk?' · '+mk:''} · ${escapeHtml(x.sector||'업종 미확인')}</small></div><div class="archive-price ${c}">${fmt(x.price)}<small>${rate}</small></div></div>`}).join(''):'<div class="archive-empty">선택한 조건에 해당하는 저장 종목이 없습니다.</div>';
  const selectedDate=$('archive-date')?.value||'',kind=$('archive-kind')?.value||'';
  status.textContent=`${selectedDate} · ${kind} · ${archiveMarket} · ${rows.length}개 표시 / ${archivePayloadRows.length}개 저장 (종가 기준)`;
  // 저장 기록 매매 트렌드: 실시간 상단 트렌드와 동일한 계산 방식으로 6개 항목 표시
