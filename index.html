@@ -1,34 +1,82 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f5f9">
-<title>국내 증시 개장 전 분석</title>
-<link rel="apple-touch-icon" href="./Stock.png">
-<link rel="stylesheet" href="./style.css?v=43">
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fb"><title>국내 주식 랭킹 인사이트</title>
+<link rel="stylesheet" href="style.css?v=38">
+<script>try{if(localStorage.getItem("theme_v1")==="dark"){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#151a22"}}catch(e){}</script>
+<link rel="apple-touch-icon" href="./Stock_r.png">
 </head>
 <body>
 <div class="app">
-<header>
-  <div class="brand"><i></i><div><b>국내 증시 개장 전 분석</b><small>PRE-MARKET ANALYSIS</small></div></div>
-  <div class="tools"><span id="updated">데이터 확인 전</span><button id="theme" aria-label="테마 전환" title="밝기 전환">◐</button><button id="refresh" aria-label="새로고침" title="데이터 새로고침">↻</button></div>
-</header>
+<header><div class="brand"><i class="brand-mark"></i><div><b>오늘의 주요 거래 종목</b><small>TODAY'S MOVERS</small></div></div><div class="tools"><button id="theme" class="refresh theme-btn" type="button" aria-label="테마 전환" title="명암 전환">◐</button><button id="refresh" class="refresh" aria-label="새로고침" title="새로고침">↻</button></div></header>
 <main>
-  <section class="intro card">
-    <div><span class="eyebrow">MARKET OVERVIEW</span><h1>오늘 장 시작 전, 시장 한눈에 보기</h1></div>
-    <div class="intro-meta"><span class="live-dot"></span><span id="status">데이터 연결 준비 중</span></div>
-  </section>
-  <section class="summary card">
-    <div class="section-heading"><div><span class="eyebrow">QUICK CHECK</span><h2>장전 요약</h2></div><small>종가 · 애프터마켓 · 등락률</small></div>
-    <div id="summaryRows" class="summary-rows"></div>
-  </section>
-  <div class="section-heading chart-section-heading"><div><span class="eyebrow">120-BAR CHARTS</span><h2>시장별 차트</h2></div><small>최근 120개 일봉 · 아래로 스크롤</small></div>
-  <section id="charts" class="charts"></section>
-  <footer>자료는 외부 시세 제공처 기준이며, 거래소·상품별 업데이트 시점이 다를 수 있습니다. 투자 판단 전 원자료를 확인하세요.</footer>
+<section class="intro"><div><span class="eyebrow">MARKET SCANNER</span><h1>오늘의 국내 주식 랭킹</h1><p>네이버 증권 기준 · KRX 전체 시장</p></div><div class="updated"><span class="live-dot"></span><span id="updated">데이터 확인 중</span></div></section>
+<section class="market-breadth" id="market-breadth" aria-label="코스피 코스닥 실시간 시장 현황">
+ <div class="breadth-market">
+  <div class="breadth-market-title">코스피 <span>KOSPI</span></div>
+  <div class="breadth-index"><b id="breadth-kospi-index">—</b><div><strong id="breadth-kospi-diff">—</strong><small id="breadth-kospi-rate">—</small></div></div>
+  <div class="breadth-cells"><div class="breadth-cell"><small>상승</small><b class="up" id="breadth-kospi-up">—</b></div><div class="breadth-cell"><small>보합</small><b class="flat" id="breadth-kospi-flat">—</b></div><div class="breadth-cell"><small>하락</small><b class="down" id="breadth-kospi-down">—</b></div></div>
+ </div>
+ <div class="breadth-market">
+  <div class="breadth-market-title">코스닥 <span>KOSDAQ</span></div>
+  <div class="breadth-index"><b id="breadth-kosdaq-index">—</b><div><strong id="breadth-kosdaq-diff">—</strong><small id="breadth-kosdaq-rate">—</small></div></div>
+  <div class="breadth-cells"><div class="breadth-cell"><small>상승</small><b class="up" id="breadth-kosdaq-up">—</b></div><div class="breadth-cell"><small>보합</small><b class="flat" id="breadth-kosdaq-flat">—</b></div><div class="breadth-cell"><small>하락</small><b class="down" id="breadth-kosdaq-down">—</b></div></div>
+ </div>
+ <div class="breadth-meta" id="breadth-meta">네이버 실시간 시장 현황을 불러옵니다.</div>
+</section>
+<nav class="tabs" id="tabs" aria-label="종목 랭킹">
+<button class="active" data-kind="priceTop">거래대금 상위</button>
+<button data-kind="quantTop">거래량 상위</button>
+<button data-kind="marketSum">시가총액</button>
+<button data-kind="popular">인기 종목</button>
+<button data-kind="up">상승</button>
+<button data-kind="flat">보합</button>
+<button data-kind="down">하락</button>
+<button data-kind="volSurge">거래량 급증</button>
+<button data-kind="volDrop">거래량 급감</button>
+<button data-kind="high52">52주 최고</button>
+<button data-kind="low52">52주 최저</button>
+</nav>
+<nav class="cnt-tabs" id="cnt-tabs" aria-label="조회 종목 수"><button class="active" data-n="20">20개 종목</button><button data-n="50">50개 종목</button><button data-n="100">100개 종목</button></nav>
+<section class="board" aria-label="상승 / 보합 / 하락"><div class="bu"><span>상승</span><b id="b-up" class="up">0</b></div><div class="bf"><span>보합</span><b id="b-flat" class="flat">0</b></div><div class="bdn"><span>하락</span><b id="b-down" class="down">0</b></div></section>
+<div class="etf-opt"><button id="etf-toggle" type="button" aria-pressed="false">ETF·ETN 제외하기</button><button id="auto-toggle" type="button" aria-pressed="false">자동갱신 꺼짐 (수동)</button></div>
+<nav class="anchors"><a href="#trend">매매 트렌드</a><a href="#sectors">섹터 분석</a><a href="#list">종목 리스트</a></nav>
+<section class="sector-card" id="trend"><div class="section-head"><div><h2>금일 매매 트렌드</h2><p>현재 목록 자동 요약 · 참고용 통계</p></div></div><ul id="trend-list" class="trend"><li>데이터를 불러오는 중입니다.</li></ul></section>
+<section class="sector-card" id="sectors"><div class="section-head"><div><h2>섹터 분석</h2><p>비중 = 거래대금(없으면 종목 수) · 평균 = 가중 등락률</p></div><span id="sector-total">—</span></div><div id="sector-list" class="sector-list"><div class="empty">데이터를 불러오는 중입니다.</div></div><div id="classify-note" class="notice"></div></section>
+<section class="list-card" id="list">
+<div class="section-head"><div><h2 id="list-title">거래대금 상위 20</h2><p id="list-desc">당일 누적 거래대금 순</p></div><div class="filters"><button class="selected" data-market="ALL">전체</button><button data-market="KOSPI">코스피</button><button data-market="KOSDAQ">코스닥</button></div></div>
+<div id="opts" class="sorts" hidden></div><div class="sorts"><button data-sort="rank" class="selected">기본순</button><button data-sort="rate">등락률순</button><small><span id="auto-note">자동 갱신 꺼짐 · ↻ 새로고침으로 갱신</span> · 전일 종가 대비</small></div><div id="sec-filter" class="notice" hidden></div><div id="rows" class="cards"></div><span id="metric-head" hidden></span>
+<div id="notice" class="notice">네이버 증권 공개 데이터를 불러옵니다. 실제 집계 시점과 거래소 반영 시점에 따라 HTS와 차이가 날 수 있습니다.</div>
+</section>
+<section class="sector-card archive-card" id="daily-archive">
+ <div class="section-head"><div><h2>일별 종가 기록</h2><p>매일 한국시간 20:10 자동 저장 · 날짜별 11개 랭킹</p></div><div class="archive-actions"><button id="archive-refresh" type="button">기록 새로고침</button><button id="archive-delete" type="button">날짜별 기록 삭제</button><button id="manual-recovery" type="button">누락 데이터 채우기</button></div></div>
+ <div id="manual-recovery-result" class="notice recovery-result" role="status" aria-live="polite" hidden></div>
+ <div class="archive-controls"><label for="archive-date">저장 날짜</label><select id="archive-date"><option value="">기록 확인 중…</option></select><label for="archive-kind">랭킹 항목</label><select id="archive-kind"><option value="priceTop">거래대금 상위</option><option value="quantTop">거래량 상위</option><option value="marketSum">시가총액</option><option value="popular">인기 종목</option><option value="up">상승</option><option value="flat">보합</option><option value="down">하락</option><option value="volSurge">거래량 급증</option><option value="volDrop">거래량 급감</option><option value="high52">52주 최고</option><option value="low52">52주 최저</option></select><button id="archive-query" class="archive-query" type="button">조회</button></div>
+ <section class="archive-bread" aria-label="선택 날짜 시장 현황">
+  <div class="archive-bread-title">선택 날짜 시장 현황</div>
+  <div class="archive-bread-markets">
+   <div class="archive-bread-market"><b>코스피</b><div class="archive-bread-index"><strong id="archive-bread-kospi-index">—</strong><span><em id="archive-bread-kospi-diff">—</em><small id="archive-bread-kospi-rate">—</small></span></div><div class="archive-bread-cells"><span>상승 <strong class="up" id="archive-breadth-kospi-up">—</strong></span><span>보합 <strong class="flat" id="archive-breadth-kospi-flat">—</strong></span><span>하락 <strong class="down" id="archive-breadth-kospi-down">—</strong></span></div></div>
+   <div class="archive-bread-market"><b>코스닥</b><div class="archive-bread-index"><strong id="archive-bread-kosdaq-index">—</strong><span><em id="archive-bread-kosdaq-diff">—</em><small id="archive-bread-kosdaq-rate">—</small></span></div><div class="archive-bread-cells"><span>상승 <strong class="up" id="archive-breadth-kosdaq-up">—</strong></span><span>보합 <strong class="flat" id="archive-breadth-kosdaq-flat">—</strong></span><span>하락 <strong class="down" id="archive-breadth-kosdaq-down">—</strong></span></div></div>
+  </div>
+  <div id="archive-bread-meta" class="breadth-meta">선택 날짜의 저장된 시장 데이터를 불러옵니다.</div>
+ </section>
+ <button id="archive-expand" class="more archive-expand" type="button" aria-expanded="false">▼ 저장 기록 전체 펼쳐보기</button>
+ <div id="archive-status" class="notice recovery-status" role="status" aria-live="polite">자동 저장 기록을 불러옵니다.</div>
+ <div id="archive-content" hidden>
+  <nav class="archive-market-filters archive-market-top"><button class="selected" data-archive-market="ALL">전체</button><button data-archive-market="KOSPI">코스피</button><button data-archive-market="KOSDAQ">코스닥</button></nav>
+  <nav class="cnt-tabs archive-count-tabs" id="archive-cnt-tabs" aria-label="저장 기록 종목 수"><button class="active" data-archive-n="20">20개 종목</button><button data-archive-n="50">50개 종목</button><button data-archive-n="100">100개 종목</button></nav>
+  <div class="etf-opt archive-etf"><button id="archive-etf-toggle" type="button" aria-pressed="false">ETF·ETN 제외하기</button></div>
+  <nav class="anchors archive-anchors"><a href="#archive-trend">매매 트렌드</a><a href="#archive-sectors">섹터 분석</a><a href="#archive-list">종목 리스트</a></nav>
+  <section class="archive-analysis" id="archive-trend"><div class="section-head"><div><h3>저장 기록 매매 트렌드</h3><p>저장된 종목 데이터 기준 · 분위기, 자금 흐름, 섹터 강약, 급등·급락</p></div></div><ul id="archive-trend-list" class="trend"><li>저장 데이터를 불러오는 중입니다.</li></ul></section>
+  <section class="archive-analysis" id="archive-sectors"><div class="section-head"><div><h3>저장 기록 섹터 분석</h3><p>비중 = 거래대금(없으면 종목 수) · 평균 = 가중 등락률</p></div><span id="archive-sector-total">—</span></div><div id="archive-sector-list" class="sector-list"><div class="empty">저장 데이터를 불러오는 중입니다.</div></div></section>
+  <section class="archive-analysis" id="archive-list"><div class="section-head"><div><h3>저장된 종목 리스트</h3></div></div><div class="sorts archive-sort"><button data-archive-sort="rank" class="selected">기본순</button><button data-archive-sort="rate">등락률순</button></div><div id="archive-rows" class="cards"></div></section>
+ </div>
+</section>
+
+<section class="method"><b>집계 기준</b><p>코스피·코스닥 전체, KRX 기준. 인기 종목은 네이버 증권의 검색 인기 순위를 사용합니다. ETF·ETN을 포함해 네이버 목록 그대로 표시하며(상단 버튼으로 제외 가능), 등락률은 직전 거래일 종가 대비입니다.</p></section>
 </main>
+<footer>DATA SOURCE · <a href="https://stock.naver.com/market/stock/kr/stocklist/priceTop" target="_blank" rel="noopener">네이버 증권 실시간 랭킹</a></footer>
 </div>
-<script src="./app.js?v=162"></script>
-</body>
-</html>
+<script src="app.js?v=35"></script>
+</body></html>
